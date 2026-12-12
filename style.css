@@ -65,7 +65,7 @@ h2 { margin: 30px 0 12px; font-family: var(--serif); font-weight: 400; font-size
 
 /* Fiche */
 .fiche-titre { text-align: center; min-width: 0; flex: 1; }
-.fiche-titre .t { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fiche-titre .t { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.1; letter-spacing: -0.3px; }
 .fiche-titre .s { font-size: 12px; color: var(--gris); margin-top: 2px; }
 .grande-image { width: min(78%, 320px); margin: 0 auto 20px; border-radius: 24px; overflow: hidden; background: #DCDCE1; box-shadow: 0 16px 40px rgba(0,0,0,.18); }
 .grande-image img { width: 100%; height: auto; }

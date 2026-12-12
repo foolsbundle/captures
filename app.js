@@ -12,6 +12,7 @@
 
   let config = lire(CLE_CONFIG);
   let donnees = lire(CLE_DONNEES); // { captures, dossiers, themes, at }
+  if (donnees && donnees.captures) donnees.captures = donnees.captures.filter(c => c.Fichier || c.Nom || c['Lien image']);
   let chargement = false;
   let erreurChargement = '';
   let precedent = '#/';
@@ -74,7 +75,8 @@
     try {
       const [l, s] = await Promise.all([appel('lister'), appel('listes')]);
       donnees = {
-        captures: l.captures || [],
+        // Les cases à cocher « Phare » créent des lignes vides jusqu'à 1000 : on ne garde que les vraies captures.
+        captures: (l.captures || []).filter(c => c.Fichier || c.Nom || c['Lien image']),
         dossiers: s.dossiers || [],
         themes: (s.themes || []).filter(t => t !== 'Aucun'),
         at: Date.now()
