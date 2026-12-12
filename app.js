@@ -47,6 +47,9 @@
     retour: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
     fermer: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     loupe: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2D5BE3" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+    maison: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>',
+    dossiers: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
+    loupeMenu: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
     lien: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>'
   };
   function image(c, alt) {
@@ -121,6 +124,8 @@
     if (a === 'theme') { filtreTheme = filtreTheme === el.dataset.v ? '' : el.dataset.v; majFiltreDossier(); }
     if (a === 'theme-rech') { themeRech = themeRech === el.dataset.v ? '' : el.dataset.v; majPastillesRech(); majResultats(); }
     if (a === 'recharger') charger();
+    if (a === 'ouvrir-dossiers') document.getElementById('panneau').hidden = false;
+    if (a === 'fermer-panneau' && e.target === el) document.getElementById('panneau').hidden = true;
   });
 
   /* ---------- Écrans ---------- */
@@ -139,6 +144,7 @@
     else if (r.nom === 'fiche') app.innerHTML = ecranFiche(r.arg);
     else if (r.nom === 'recherche') { app.innerHTML = ecranRecherche(r.params.get('theme') || ''); brancherRecherche(); }
     else app.innerHTML = ecranAccueil();
+    app.insertAdjacentHTML('beforeend', menu(r.nom));
     window.scrollTo(0, r.nom === 'fiche' ? 0 : y);
   }
 
@@ -177,8 +183,21 @@
       '<div class="tuiles">' + tuiles + '</div>' +
       (themes ? '<h2>Thèmes</h2><div class="pastilles">' + themes + '</div>' : '') +
       '<a class="lien-bas" href="#/reglages">Réglages</a>' +
-      '</main>' +
-      '<button class="flottant verre" data-aller="#/recherche">' + ICONES.loupe + 'Rechercher dans toutes les captures</button>';
+      '</main>';
+  }
+
+  // Menu en bas de tous les écrans + panneau « Dossiers »
+  function menu(nom) {
+    const actif = n => nom === n ? ' on' : '';
+    const dossiers = donnees.dossiers.map(d =>
+      '<button class="ligne-dossier" data-aller="#/dossier/' + esc(encodeURIComponent(d)) + '"><span>' + esc(d) + '</span><span class="discret">' + capturesDu(d).length + '</span></button>').join('');
+    return '<nav class="menu" aria-label="Menu">' +
+      '<button class="m' + actif('accueil') + '" data-aller="#/">' + ICONES.maison + '<span>Accueil</span></button>' +
+      '<button class="m' + actif('dossier') + '" data-action="ouvrir-dossiers">' + ICONES.dossiers + '<span>Dossiers</span></button>' +
+      '<button class="m' + actif('recherche') + '" data-aller="#/recherche">' + ICONES.loupeMenu + '<span>Rechercher</span></button>' +
+      '</nav>' +
+      '<div class="panneau-fond" id="panneau" data-action="fermer-panneau" hidden><div class="panneau" role="dialog" aria-label="Dossiers">' +
+      '<div class="etiquette" style="margin:0 4px 8px">Dossiers</div>' + dossiers + '</div></div>';
   }
 
   function vignette(c) {
@@ -233,7 +252,7 @@
         '<div><div class="etiquette">Note</div><div class="texte">' + esc(c.Note || 'Pas de note.') + '</div></div>' +
         (c.Legende ? '<div><div class="etiquette">Légende</div><div class="texte">' + esc(c.Legende) + '</div></div>' : '') +
       '</div></main>' +
-      (lien ? '<a class="flottant bouton-bleu" href="' + esc(lien) + '" target="_blank" rel="noopener">' + ICONES.lien + 'Ouvrir le lien</a>' : '');
+      (lien ? '<a class="flottant bouton-bleu au-dessus" href="' + esc(lien) + '" target="_blank" rel="noopener">' + ICONES.lien + 'Ouvrir le lien</a>' : '');
   }
 
   function ecranRecherche(theme) {
