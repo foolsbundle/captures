@@ -1,7 +1,7 @@
 /* Service worker : garde une copie de l'app pour qu'elle s'ouvre même sans réseau.
  * Stratégie « réseau d'abord » : la version en ligne gagne toujours, la copie ne sert qu'en secours.
  * Les appels au comptoir (script.google.com) et les images Dropbox ne passent pas par ici. */
-const CACHE = 'captures-v4';
+const CACHE = 'captures-v5';
 const FICHIERS = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icons/icon-192.png'];
 
 self.addEventListener('install', e => {

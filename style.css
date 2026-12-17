@@ -102,6 +102,7 @@ h2 { margin: 30px 0 12px; font-family: var(--serif); font-weight: 400; font-size
   background: rgba(255,255,255,.75); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.95); box-shadow: 0 10px 30px rgba(30,40,90,.14); }
 .menu .m { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 11px; font-weight: 600; color: #55555D; }
 .menu .m.on { color: var(--bleu); }
+.menu a.m { text-decoration: none; }
 .flottant.au-dessus { bottom: calc(max(8px, calc(env(safe-area-inset-bottom) - 12px)) + 78px); }
 .panneau-fond { position: fixed; inset: 0; z-index: 7; background: rgba(20,20,30,.25); display: flex; align-items: flex-end; justify-content: center; }
 .panneau-fond[hidden] { display: none; }

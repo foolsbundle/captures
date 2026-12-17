@@ -50,6 +50,7 @@
     maison: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>',
     dossiers: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
     loupeMenu: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+    tableur: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 10h16M4 15h16M10 10v10"/></svg>',
     lien: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>'
   };
   function image(c, alt) {
@@ -195,6 +196,7 @@
       '<button class="m' + actif('accueil') + '" data-aller="#/">' + ICONES.maison + '<span>Accueil</span></button>' +
       '<button class="m' + actif('dossier') + '" data-action="ouvrir-dossiers">' + ICONES.dossiers + '<span>Dossiers</span></button>' +
       '<button class="m' + actif('recherche') + '" data-aller="#/recherche">' + ICONES.loupeMenu + '<span>Rechercher</span></button>' +
+      (lienHttp(config.sheet) ? '<a class="m" href="' + esc(config.sheet) + '" target="_blank" rel="noopener">' + ICONES.tableur + '<span>Sheet</span></a>' : '') +
       '</nav>' +
       '<div class="panneau-fond" id="panneau" data-action="fermer-panneau" hidden><div class="panneau" role="dialog" aria-label="Dossiers">' +
       '<div class="etiquette" style="margin:0 4px 8px">Dossiers</div>' + dossiers + '</div></div>';
@@ -303,6 +305,7 @@
       '<p class="discret">À faire une seule fois sur ce téléphone. L’adresse et le code restent ici, ils ne sont envoyés qu’à ton comptoir.</p>' +
       '<label>Adresse du comptoir (se termine par /exec)<input id="r-url" type="url" required autocomplete="off" value="' + esc(config ? config.url : '') + '"></label>' +
       '<label>Code secret<input id="r-code" type="password" required autocomplete="off" value="' + esc(config ? config.code : '') + '"></label>' +
+      '<label>Lien du Google Sheet (facultatif, ajoute un bouton « Sheet » au menu)<input id="r-sheet" type="url" autocomplete="off" value="' + esc(config && config.sheet ? config.sheet : '') + '"></label>' +
       '<button class="valider" type="submit">Enregistrer</button>' +
       '<p class="erreur" id="r-erreur"></p></form></main>';
   }
@@ -310,7 +313,7 @@
     document.getElementById('form-reglages').addEventListener('submit', async function (e) {
       e.preventDefault();
       const ancien = config;
-      config = { url: document.getElementById('r-url').value.trim(), code: document.getElementById('r-code').value };
+      config = { url: document.getElementById('r-url').value.trim(), code: document.getElementById('r-code').value, sheet: document.getElementById('r-sheet').value.trim() };
       const err = document.getElementById('r-erreur');
       err.textContent = 'Vérification…';
       try {
